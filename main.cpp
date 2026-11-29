@@ -18,22 +18,22 @@ struct Barang {
 };
 
 const int MAX = 100;
-Barang daftar[MAX];
-int jumlah = 0;
+Barang data[MAX];
+int count = 0;
 
 
 // Write all items in the array to inventaris.txt (code|name|category|price|stock)
 void saveData() {
 	ofstream File("inventaris.txt");
-	for (int i = 0; i < jumlah; i++) {
-		File << daftar[i].code << "|" << daftar[i].name << "|" << daftar[i].category << "|" << daftar[i].price << "|" << daftar[i].stock << endl;
+	for (int i = 0; i < count; i++) {
+		File << data[i].code << "|" << data[i].name << "|" << data[i].category << "|" << data[i].price << "|" << data[i].stock << endl;
 	}
 	File.close();
 }
 
 // Read inventaris.txt line by line, split by '|', fill the array
 void loadData() {
-	jumlah = 0;
+	count = 0;
 	ifstream File("inventaris.txt");
 	if (!File.is_open()) {
 		return;
@@ -41,7 +41,7 @@ void loadData() {
 
 	string baris;
 
-	while (jumlah < MAX && getline(File, baris)) {
+	while (count < MAX && getline(File, baris)) {
 		if (baris == "") {
 			continue;
 		}
@@ -54,12 +54,12 @@ void loadData() {
 		}
 		Bagian[4] = baris.substr(awal);
 
-		daftar[jumlah].code = Bagian[0];
-		daftar[jumlah].name = Bagian[1];
-		daftar[jumlah].category = Bagian[2];
-		daftar[jumlah].price = stoi(Bagian[3]);
-		daftar[jumlah].stock = stoi(Bagian[4]);
-		jumlah++;
+		data[count].code = Bagian[0];
+		data[count].name = Bagian[1];
+		data[count].category = Bagian[2];
+		data[count].price = stoi(Bagian[3]);
+		data[count].stock = stoi(Bagian[4]);
+		count++;
 	}
 	File.close();
 }
@@ -67,7 +67,7 @@ void loadData() {
 
 // Add a new item (code must be unique, price and stock must not be negative)
 void addItem() {
-	if (jumlah >= MAX) {
+	if (count >= MAX) {
 		cout << "Data is full." << endl;
 		return;
 	}
@@ -75,8 +75,8 @@ void addItem() {
 	cout << "Enter item code: ";
 	cin >> code;
 
-	for (int i = 0; i < jumlah; i++) {
-		if (daftar[i].code == code) {
+	for (int i = 0; i < count; i++) {
+		if (data[i].code == code) {
 			cout << "Code already exists." << endl;
 			return;
 		}
@@ -108,19 +108,19 @@ void addItem() {
 		cout << "Invalid input. Price and stock cannot be negative." << endl;
 		return;
 	}
-	daftar[jumlah].code = code;
-	daftar[jumlah].name = name;
-	daftar[jumlah].category = category;
-	daftar[jumlah].price = price;
-	daftar[jumlah].stock = stock;
-	jumlah++;
+	data[count].code = code;
+	data[count].name = name;
+	data[count].category = category;
+	data[count].price = price;
+	data[count].stock = stock;
+	count++;
 
 	cout << "Item added successfully." << endl;
 }
 
 // Show all items as a table
 void displayItems() {
-	if (jumlah == 0) {
+	if (count == 0) {
 		cout << "Data is empty." << endl;
 		return;
 	}
@@ -132,13 +132,13 @@ void displayItems() {
 		<< setw(6) << "Stock" << endl;
 	cout << string(58, '-') << endl;
 
-	for (int i = 0; i < jumlah; i++) {
+	for (int i = 0; i < count; i++) {
 		cout << left
-			<< setw(8) << daftar[i].code
-			<< setw(20) << daftar[i].name
-			<< setw(14) << daftar[i].category
-			<< setw(10) << daftar[i].price
-			<< setw(6) << daftar[i].stock << endl;
+			<< setw(8) << data[i].code
+			<< setw(20) << data[i].name
+			<< setw(14) << data[i].category
+			<< setw(10) << data[i].price
+			<< setw(6) << data[i].stock << endl;
 	}
 }
 
