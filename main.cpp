@@ -142,6 +142,170 @@ void displayItems() {
 	}
 }
 
+//Titto yyy
+
+//Sort items ascending by item (selection)
+//Mandatory for binary search btw
+void sortByCode() {
+	for (int i = 0; i < count - 1; i++) {
+		int minIdx = i;
+		for (int j = i + 1; j < count; j++) {
+			if (data[j].code < data[minIdx].code) minIdx = j;
+		}
+		if (minIdx != i) {
+			Barang temp = data[i];
+			data[i] = data[minIdx];
+			data[minIdx] = temp;
+		}
+	}
+}
+
+//Sort items by criteria (1: name, 2: price, 3: stock) and its order
+void sortItems(int criteria, bool ascending) {
+	for (int i = 0; i < count - 1; i++) {
+		int targetIdx = i;
+		for (int j = i + 1; j < count; j++) {
+			bool condition = false;
+			if (criteria == 1) condition = ascending ? (data[j].name < data[targetIdx].name) : (data[j].name > data[targetIdx].name);
+			else if (criteria == 2) condition = ascending ? (data[j].price < data[targetIdx].price) : (data[j].price > data[targetIdx].price);
+			else if (criteria == 3) condition = ascending ? (data[j].stock < data[targetIdx].stock) : (data[j].stock > data[targetIdx].stock);
+
+			if (condition) targetIdx = j;
+		}
+		if (targetIdx != i) {
+			Barang temp = data[i];
+			data[i] = data[targetIdx];
+			data[targetIdx] = temp;
+		}
+	}
+}
+
+//Display sorting prompt, validate inputs, sort items, and show the sorted table
+void sortMenu() {
+	if (count == 0) {
+		cout << "Data is empty." << endl;
+		return;
+	}
+
+	int criteria, direction;
+	cout << "Sort by:" << endl;
+	cout << "1. Name" << endl;
+	cout << "2. Price" << endl;
+	cout << "3. Stock" << endl;
+	cout << "Enter criteria (1-3): ";
+	cin >> criteria;
+
+	if (cin.fail() || criteria < 1 || criteria > 3) {
+		cin.clear();
+		cin.ignore(1000, '\n');
+		cout << "Invalid input." << endl;
+		return;
+	}
+
+	cout << "Order:" << endl;
+	cout << "1. Ascending" << endl;
+	cout << "2. Descending" << endl;
+	cout << "Enter order (1-2): ";
+	cin >> direction;
+
+	if (cin.fail() || (direction != 1 && direction != 2)) {
+		cin.clear();
+		cin.ignore(1000, '\n');
+		cout << "Invalid input." << endl;
+		return;
+	}
+
+	sortItems(criteria, direction == 1);
+	displayItems();
+}
+
+// Linear search by item code
+int linearSearchByCode(string targetCode) {
+	for (int i = 0; i < count; i++) {
+		if (data[i].code == targetCode) {
+			return i;
+		}
+	}
+	return -1;
+}
+
+// Linear search by item name
+int linearSearchByName(string targetName) {
+	for (int i = 0; i < count; i++) {
+		if (data[i].name == targetName) {
+			return i;
+		}
+	}
+	return -1;
+}
+
+// Recursive binary search by item code (array must be sorted by code first)
+int binarySearch(string targetCode, int left, int right) {
+	if (left > right) {
+		return -1;
+	}
+	int mid = left + (right - left) / 2;
+	if (data[mid].code == targetCode) {
+		return mid;
+	}
+	else if (data[mid].code > targetCode) {
+		return binarySearch(targetCode, left, mid - 1);
+	}
+	else {
+		return binarySearch(targetCode, mid + 1, right);
+	}
+}
+
+// Search menu for finding an item by code (binary search) or name (linear search)
+void searchItem() {
+	if (count == 0) {
+		cout << "Data is empty." << endl;
+		return;
+	}
+
+	int searchChoice;
+	cout << "Search by:" << endl;
+	cout << "1. Code (Binary Search)" << endl;
+	cout << "2. Name (Linear Search)" << endl;
+	cout << "Enter choice (1-2): ";
+	cin >> searchChoice;
+
+	if (cin.fail() || (searchChoice != 1 && searchChoice != 2)) {
+		cin.clear();
+		cin.ignore(1000, '\n');
+		cout << "Invalid input." << endl;
+		return;
+	}
+
+	int idx = -1;
+	if (searchChoice == 1) {
+		string targetCode;
+		cout << "Enter item code: ";
+		cin >> targetCode;
+		sortByCode();
+		idx = binarySearch(targetCode, 0, count - 1);
+	}
+	else {
+		string targetName;
+		cin.ignore();
+		cout << "Enter item name: ";
+		getline(cin, targetName);
+		idx = linearSearchByName(targetName);
+	}
+
+	if (idx == -1) {
+		cout << "Item not found." << endl;
+	}
+	else {
+		cout << "Item found:" << endl;
+		cout << "Code     : " << data[idx].code << endl;
+		cout << "Name     : " << data[idx].name << endl;
+		cout << "Category : " << data[idx].category << endl;
+		cout << "Price    : " << data[idx].price << endl;
+		cout << "Stock    : " << data[idx].stock << endl;
+	}
+}
+
 // Print the main menu
 void menu() {
 	cout << "======== INVENTORY ========" << endl;
