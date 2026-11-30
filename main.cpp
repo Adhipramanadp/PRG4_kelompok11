@@ -142,10 +142,7 @@ void displayItems() {
 	}
 }
 
-//Titto yyy
-
-//Sort items ascending by item (selection)
-//Mandatory for binary search btw
+//Sort items ascending by item (selection), mandatory for binary search
 void sortByCode() {
 	for (int i = 0; i < count - 1; i++) {
 		int minIdx = i;
