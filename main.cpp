@@ -351,13 +351,13 @@ int main() {
 			break;
 		case 5: // Titto
 			// searchItem();
-			cout << "Not merged yet." << endl;
+			searchItem();
 			break;
 		case 6: // Titto
 			// read criteria (1 name, 2 price, 3 stock) and direction, then:
 			// sortItems(criteria, direction == 1);
 			// displayItems();
-			cout << "Not merged yet." << endl;
+			sortMenu();
 			break;
 		case 7: // Ganggas
 			// stockTransaction();
