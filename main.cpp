@@ -18,22 +18,22 @@ struct Barang {
 };
 
 const int MAX = 100;
-Barang data[MAX];
-int count = 0;
+Barang Items[MAX];
+int itemCount = 0;
 
 
 // Write all items in the array to inventaris.txt (code|name|category|price|stock)
 void saveData() {
 	ofstream File("inventaris.txt");
-	for (int i = 0; i < count; i++) {
-		File << data[i].code << "|" << data[i].name << "|" << data[i].category << "|" << data[i].price << "|" << data[i].stock << endl;
+	for (int i = 0; i < itemCount; i++) {
+		File << Items[i].code << "|" << Items[i].name << "|" << Items[i].category << "|" << Items[i].price << "|" << Items[i].stock << endl;
 	}
 	File.close();
 }
 
 // Read inventaris.txt line by line, split by '|', fill the array
 void loadData() {
-	count = 0;
+	itemCount = 0;
 	ifstream File("inventaris.txt");
 	if (!File.is_open()) {
 		return;
@@ -41,7 +41,7 @@ void loadData() {
 
 	string baris;
 
-	while (count < MAX && getline(File, baris)) {
+	while (itemCount < MAX && getline(File, baris)) {
 		if (baris == "") {
 			continue;
 		}
@@ -54,12 +54,12 @@ void loadData() {
 		}
 		Bagian[4] = baris.substr(awal);
 
-		data[count].code = Bagian[0];
-		data[count].name = Bagian[1];
-		data[count].category = Bagian[2];
-		data[count].price = stoi(Bagian[3]);
-		data[count].stock = stoi(Bagian[4]);
-		count++;
+		Items[itemCount].code = Bagian[0];
+		Items[itemCount].name = Bagian[1];
+		Items[itemCount].category = Bagian[2];
+		Items[itemCount].price = stoi(Bagian[3]);
+		Items[itemCount].stock = stoi(Bagian[4]);
+		itemCount++;
 	}
 	File.close();
 }
@@ -67,7 +67,7 @@ void loadData() {
 
 // Add a new item (code must be unique, price and stock must not be negative)
 void addItem() {
-	if (count >= MAX) {
+	if (itemCount >= MAX) {
 		cout << "Data is full." << endl;
 		return;
 	}
@@ -75,8 +75,8 @@ void addItem() {
 	cout << "Enter item code: ";
 	cin >> code;
 
-	for (int i = 0; i < count; i++) {
-		if (data[i].code == code) {
+	for (int i = 0; i < itemCount; i++) {
+		if (Items[i].code == code) {
 			cout << "Code already exists." << endl;
 			return;
 		}
@@ -108,19 +108,19 @@ void addItem() {
 		cout << "Invalid input. Price and stock cannot be negative." << endl;
 		return;
 	}
-	data[count].code = code;
-	data[count].name = name;
-	data[count].category = category;
-	data[count].price = price;
-	data[count].stock = stock;
-	count++;
+	Items[itemCount].code = code;
+	Items[itemCount].name = name;
+	Items[itemCount].category = category;
+	Items[itemCount].price = price;
+	Items[itemCount].stock = stock;
+	itemCount++;
 
 	cout << "Item added successfully." << endl;
 }
 
 // Show all items as a table
 void displayItems() {
-	if (count == 0) {
+	if (itemCount == 0) {
 		cout << "Data is empty." << endl;
 		return;
 	}
@@ -132,54 +132,54 @@ void displayItems() {
 		<< setw(6) << "Stock" << endl;
 	cout << string(58, '-') << endl;
 
-	for (int i = 0; i < count; i++) {
+	for (int i = 0; i < itemCount; i++) {
 		cout << left
-			<< setw(8) << data[i].code
-			<< setw(20) << data[i].name
-			<< setw(14) << data[i].category
-			<< setw(10) << data[i].price
-			<< setw(6) << data[i].stock << endl;
+			<< setw(8) << Items[i].code
+			<< setw(20) << Items[i].name
+			<< setw(14) << Items[i].category
+			<< setw(10) << Items[i].price
+			<< setw(6) << Items[i].stock << endl;
 	}
 }
 
 //Sort items ascending by item (selection), mandatory for binary search
 void sortByCode() {
-	for (int i = 0; i < count - 1; i++) {
+	for (int i = 0; i < itemCount - 1; i++) {
 		int minIdx = i;
-		for (int j = i + 1; j < count; j++) {
-			if (data[j].code < data[minIdx].code) minIdx = j;
+		for (int j = i + 1; j < itemCount; j++) {
+			if (Items[j].code < Items[minIdx].code) minIdx = j;
 		}
 		if (minIdx != i) {
-			Barang temp = data[i];
-			data[i] = data[minIdx];
-			data[minIdx] = temp;
+			Barang temp = Items[i];
+			Items[i] = Items[minIdx];
+			Items[minIdx] = temp;
 		}
 	}
 }
 
 //Sort items by criteria (1: name, 2: price, 3: stock) and its order
 void sortItems(int criteria, bool ascending) {
-	for (int i = 0; i < count - 1; i++) {
+	for (int i = 0; i < itemCount - 1; i++) {
 		int targetIdx = i;
-		for (int j = i + 1; j < count; j++) {
+		for (int j = i + 1; j < itemCount; j++) {
 			bool condition = false;
-			if (criteria == 1) condition = ascending ? (data[j].name < data[targetIdx].name) : (data[j].name > data[targetIdx].name);
-			else if (criteria == 2) condition = ascending ? (data[j].price < data[targetIdx].price) : (data[j].price > data[targetIdx].price);
-			else if (criteria == 3) condition = ascending ? (data[j].stock < data[targetIdx].stock) : (data[j].stock > data[targetIdx].stock);
+			if (criteria == 1) condition = ascending ? (Items[j].name < Items[targetIdx].name) : (Items[j].name > Items[targetIdx].name);
+			else if (criteria == 2) condition = ascending ? (Items[j].price < Items[targetIdx].price) : (Items[j].price > Items[targetIdx].price);
+			else if (criteria == 3) condition = ascending ? (Items[j].stock < Items[targetIdx].stock) : (Items[j].stock > Items[targetIdx].stock);
 
 			if (condition) targetIdx = j;
 		}
 		if (targetIdx != i) {
-			Barang temp = data[i];
-			data[i] = data[targetIdx];
-			data[targetIdx] = temp;
+			Barang temp = Items[i];
+			Items[i] = Items[targetIdx];
+			Items[targetIdx] = temp;
 		}
 	}
 }
 
 //Display sorting prompt, validate inputs, sort items, and show the sorted table
 void sortMenu() {
-	if (count == 0) {
+	if (itemCount == 0) {
 		cout << "Data is empty." << endl;
 		return;
 	}
@@ -218,8 +218,8 @@ void sortMenu() {
 
 // Linear search by item code
 int linearSearchByCode(string targetCode) {
-	for (int i = 0; i < count; i++) {
-		if (data[i].code == targetCode) {
+	for (int i = 0; i < itemCount; i++) {
+		if (Items[i].code == targetCode) {
 			return i;
 		}
 	}
@@ -228,8 +228,8 @@ int linearSearchByCode(string targetCode) {
 
 // Linear search by item name
 int linearSearchByName(string targetName) {
-	for (int i = 0; i < count; i++) {
-		if (data[i].name == targetName) {
+	for (int i = 0; i < itemCount; i++) {
+		if (Items[i].name == targetName) {
 			return i;
 		}
 	}
@@ -242,10 +242,10 @@ int binarySearch(string targetCode, int left, int right) {
 		return -1;
 	}
 	int mid = left + (right - left) / 2;
-	if (data[mid].code == targetCode) {
+	if (Items[mid].code == targetCode) {
 		return mid;
 	}
-	else if (data[mid].code > targetCode) {
+	else if (Items[mid].code > targetCode) {
 		return binarySearch(targetCode, left, mid - 1);
 	}
 	else {
@@ -255,7 +255,7 @@ int binarySearch(string targetCode, int left, int right) {
 
 // Search menu for finding an item by code (binary search) or name (linear search)
 void searchItem() {
-	if (count == 0) {
+	if (itemCount == 0) {
 		cout << "Data is empty." << endl;
 		return;
 	}
@@ -280,7 +280,7 @@ void searchItem() {
 		cout << "Enter item code: ";
 		cin >> targetCode;
 		sortByCode();
-		idx = binarySearch(targetCode, 0, count - 1);
+		idx = binarySearch(targetCode, 0, itemCount - 1);
 	}
 	else {
 		string targetName;
@@ -295,11 +295,11 @@ void searchItem() {
 	}
 	else {
 		cout << "Item found:" << endl;
-		cout << "Code     : " << data[idx].code << endl;
-		cout << "Name     : " << data[idx].name << endl;
-		cout << "Category : " << data[idx].category << endl;
-		cout << "Price    : " << data[idx].price << endl;
-		cout << "Stock    : " << data[idx].stock << endl;
+		cout << "Code     : " << Items[idx].code << endl;
+		cout << "Name     : " << Items[idx].name << endl;
+		cout << "Category : " << Items[idx].category << endl;
+		cout << "Price    : " << Items[idx].price << endl;
+		cout << "Stock    : " << Items[idx].stock << endl;
 	}
 }
 
@@ -337,7 +337,7 @@ int main() {
 		case 2:
 			displayItems();
 			break;
-			
+
 		case 3: // Fafa
 			// editItem();
 			cout << "Not merged yet." << endl;
