@@ -402,21 +402,15 @@ int main() {
 			break;
 
 		case 3: // Fafa
-			// editItem();
-			cout << "Not merged yet." << endl;
+			editItem();
 			break;
 		case 4: // Fafa
-			// deleteItem();
-			cout << "Not merged yet." << endl;
+			deleteItem();
 			break;
 		case 5: // Titto
-			// searchItem();
 			searchItem();
 			break;
 		case 6: // Titto
-			// read criteria (1 name, 2 price, 3 stock) and direction, then:
-			// sortItems(criteria, direction == 1);
-			// displayItems();
 			sortMenu();
 			break;
 		case 7: // Ganggas
