@@ -142,6 +142,69 @@ void displayItems() {
 	}
 }
 
+void editItem() {
+	string code;
+	cout << "Enter item code: ";
+	cin >> code;
+
+	int idx = linearSearchByCode(code);
+	if (idx == -1) {
+		cout << "Item not found." << endl;
+		return;
+	}
+
+	string name, category;
+	int price, stock;
+
+	cin.ignore();
+	cout << "Enter new item name: ";
+	getline(cin, name);
+	cout << "Enter new item category: ";
+	getline(cin, category);
+	cout << "Enter new item price: ";
+	cin >> price;
+	cout << "Enter new item stock: ";
+	cin >> stock;
+
+	if (cin.fail()) {
+		cin.clear();
+		cin.ignore(1000, '\n');
+		cout << "Invalid input." << endl;
+		return;
+	}
+
+	if (price < 0 || stock < 0) {
+		cout << "Invalid input." << endl;
+		return;
+	}
+
+	Items[idx].name = name;
+	Items[idx].category = category;
+	Items[idx].price = price;
+	Items[idx].stock = stock;
+
+	cout << "Item updated." << endl;
+}
+
+void deleteItem() {
+	string code;
+	cout << "Enter item code: ";
+	cin >> code;
+
+	int idx = linearSearchByCode(code);
+	if (idx == -1) {
+		cout << "Item not found." << endl;
+		return;
+	}
+
+	for (int i = idx; i < itemCount - 1; i++) {
+		Items[i] = Items[i + 1];
+	}
+
+	itemCount--;
+	cout << "Item deleted successfully." << endl;
+}
+
 //Sort items ascending by item (selection), mandatory for binary search
 void sortByCode() {
 	for (int i = 0; i < itemCount - 1; i++) {
