@@ -349,6 +349,86 @@ void editItem() {
 	cout << "Item updated." << endl;
 }
 
+const int LOW_STOCK = 10; // items with stock below this value are listed as low stock
+
+// Stock in / stock out for an existing item (stock can never become negative)
+void stockTransaction() {
+	string code;
+	cout << "Enter item code: ";
+	cin >> code;
+	int idx = linearSearchByCode(code);
+	if (idx == -1) {
+		cout << "Item not found." << endl;
+		return;
+	}
+	cout << "Item: " << Items[idx].name << " (current stock: " << Items[idx].stock << ")" << endl;
+	cout << "1. Stock in" << endl;
+	cout << "2. Stock out" << endl;
+	cout << "Enter choice: ";
+	int type;
+	cin >> type;
+	if (cin.fail() || (type != 1 && type != 2)) {
+		cin.clear();
+		cin.ignore(1000, '\n');
+		cout << "Invalid choice." << endl;
+		return;
+	}
+	int qty;
+	cout << "Enter quantity: ";
+	cin >> qty;
+	if (cin.fail()) {
+		cin.clear();
+		cin.ignore(1000, '\n');
+		cout << "Invalid input." << endl;
+		return;
+	}
+	if (qty <= 0) {
+		cout << "Invalid input. Quantity must be greater than 0." << endl;
+		return;
+	}
+	if (type == 1) {
+		Items[idx].stock += qty;
+		cout << "Stock added. New stock: " << Items[idx].stock << endl;
+	}
+	else {
+		if (qty > Items[idx].stock) {
+			cout << "Insufficient stock." << endl;
+			return;
+		}
+		Items[idx].stock -= qty;
+		cout << "Stock reduced. New stock: " << Items[idx].stock << endl;
+	}
+}
+
+// Recursive: total inventory value (price * stock) from index idx to the last item
+long long totalValue(int idx) {
+	if (idx == itemCount) {
+		return 0;
+	}
+	return (long long)Items[idx].price * Items[idx].stock + totalValue(idx + 1);
+}
+
+// Report: low stock items + total inventory value
+void report() {
+	if (itemCount == 0) {
+		cout << "Data is empty." << endl;
+		return;
+	}
+	cout << "Low stock items (stock < " << LOW_STOCK << "):" << endl;
+	bool found = false;
+	for (int i = 0; i < itemCount; i++) {
+		if (Items[i].stock < LOW_STOCK) {
+			cout << Items[i].code << " - " << Items[i].name << " (stock: " << Items[i].stock << ")" << endl;
+			found = true;
+		}
+	}
+	if (!found) {
+		cout << "None." << endl;
+	}
+	cout << "Total inventory value: " << totalValue(0) << endl;
+}
+
+
 void deleteItem() {
 	string code;
 	cout << "Enter item code: ";
@@ -417,11 +497,11 @@ int main() {
 			break;
 		case 7: // Ganggas
 			// stockTransaction();
-			cout << "Not merged yet." << endl;
+			stockTransaction();
 			break;
 		case 8: // Ganggas
 			// report();
-			cout << "Not merged yet." << endl;
+			report();
 			break;
 		case 0:
 			saveData();
